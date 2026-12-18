@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fly Plane — Авиабилеты по всему миру</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #3b49df;
+      --primary-dark: #27329e;
+      --dark-bg: #060b26;
+      --dark-card: #0d153a;
+      --text-dark: #111827;
+      --text-muted: #6b7280;
+      --bg-light: #f8faff;
+      --white: #ffffff;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --container: 1140px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: var(--white);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.4);
+      color: var(--white);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 40px;
+      color: var(--text-dark);
+    }
+
+    /* ================= HERO & HEADER ================= */
+    .hero {
+      background: radial-gradient(circle at 50% 20%, #172466 0%, var(--dark-bg) 70%);
+      color: var(--white);
+      padding-top: 24px;
+      padding-bottom: 110px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 60px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+    }
+    .logo i { color: var(--primary); font-size: 22px; }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+    .nav-cta:hover { background: var(--white); color: var(--dark-bg); }
+
+    .hero-content {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-bg-text {
+      font-size: 110px;
+      font-weight: 900;
+      letter-spacing: 12px;
+      color: rgba(255,255,255,0.04);
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .plane-wrapper {
+      position: relative;
+      max-width: 580px;
+      margin: 0 auto 24px;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .plane-wrapper img {
+      width: 100%;
+      filter: drop-shadow(0 25px 35px rgba(0,0,0,0.6));
+    }
+
+    .play-btn {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      background: #ff6b2c;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 18px;
+      box-shadow: 0 0 0 10px rgba(255, 107, 44, 0.25);
+      cursor: pointer;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+      max-width: 480px;
+      margin: 0 auto 45px;
+    }
+
+    /* Booking Widget */
+    .booking-box {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: var(--radius-md);
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      position: relative;
+      z-index: 5;
+      margin-bottom: -155px;
+    }
+
+    .booking-tabs {
+      display: flex;
+      gap: 10px;
+      transform: translateY(-18px);
+      margin-bottom: 14px;
+    }
+    .booking-tabs button {
+      padding: 10px 22px;
+      border-radius: 8px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #eef1f8;
+      color: var(--text-muted);
+    }
+    .booking-tabs button.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .booking-fields {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 16px 0 24px;
+      border-bottom: 1px solid #f0f0f5;
+    }
+    .field {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .field i {
+      color: var(--primary);
+      background: #eef1ff;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .field-info span {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .field-info small {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .booking-submit {
+      text-align: center;
+      padding-top: 18px;
+    }
+
+    /* ================= FEATURES ================= */
+    .features {
+      padding-top: 200px;
+      padding-bottom: 70px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .feature-card {
+      padding: 32px 20px;
+      border-radius: var(--radius-md);
+      background: var(--white);
+      box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05);
+      transition: 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-6px); }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #f0f3ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin: 0 auto 18px;
+    }
+    .feature-card h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .arrow-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--dark-bg);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    /* ================= ABOUT / WHY US ================= */
+    .about {
+      padding: 70px 0 100px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-visual {
+      display: flex;
+      gap: 16px;
+      position: relative;
+      justify-content: center;
+    }
+
+    .blob {
+      width: 170px;
+      height: 230px;
+      border-radius: 100px;
+      background: #e5e8ec;
+    }
+    .blob:nth-child(2) {
+      margin-top: 40px;
+      background: #d5d9df;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: var(--white);
+      padding: 8px 14px;
+      border-radius: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .about-badge span {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+    }
+
+    .about-text .subtitle {
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .about-text h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+    .about-list {
+      margin-bottom: 26px;
+    }
+    .about-list li {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .about-list li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    /* ================= DARK TICKET SECTION ================= */
+    .dark-ticket-section {
+      background: var(--dark-bg);
+      color: var(--white);
+      padding: 80px 0;
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .ticket-info h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+    .ticket-info p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      max-width: 400px;
+    }
+
+    .ticket-card {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: 20px;
+      padding: 24px;
+      max-width: 340px;
+      margin-left: auto;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .ticket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed #e5e7eb;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+    .ticket-header span {
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .ticket-header strong {
+      font-size: 12px;
+    }
+
+    .ticket-route {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .ticket-route small {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .ticket-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+    .ticket-details small { color: var(--text-muted); display: block; font-size: 10px; }
+
+    .barcode {
+      height: 44px;
+      background: repeating-linear-gradient(
+        90deg,
+        #111 0px, #111 2px,
+        transparent 2px, transparent 5px,
+        #111 5px, #111 6px,
+        transparent 6px, transparent 10px
+      );
+      border-radius: 4px;
+    }
+
+    /* ================= TRAVELERS & GALLERY ================= */
+    .travelers {
+      padding: 90px 0 60px;
+    }
+
+    .travelers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .traveler-card {
+      text-align: center;
+    }
+
+    .traveler-img {
+      height: 220px;
+      border-radius: 100px 100px 24px 24px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .traveler-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .traveler-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* ================= FEEDBACK ================= */
+    .feedback {
+      padding: 60px 0 90px;
+      background: var(--bg-light);
+    }
+
+    .feedback-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .map-mock {
+      position: relative;
+      height: 220px;
+      background: radial-gradient(#d8dff0 1px, transparent 1px);
+      background-size: 16px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-pin {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--white);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      position: absolute;
+    }
+    .pin-1 { top: 30%; left: 25%; }
+    .pin-2 { top: 55%; left: 55%; background: var(--primary); color: #fff; }
+    .pin-3 { top: 25%; left: 70%; }
+
+    .review-card {
+      background: var(--white);
+      padding: 28px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.06);
+    }
+    .review-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .review-user img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .review-user h5 { font-size: 14px; }
+    .review-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .slider-controls {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .slider-controls button {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #eef1f8;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+    .slider-controls button.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* ================= MEMORIES GALLERY ================= */
+    .memories {
+      padding: 80px 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .gallery-item {
+      height: 260px;
+      border-radius: 140px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+
+    /* ================= NEWSLETTER ================= */
+    .newsletter {
+      padding: 70px 0;
+      text-align: center;
+      background: var(--bg-light);
+    }
+    .newsletter h2 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+    .subscribe-form {
+      display: flex;
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 6px;
+      border-radius: 50px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+    .subscribe-form input {
+      flex: 1;
+      border: none;
+      padding: 0 18px;
+      outline: none;
+      font-size: 13px;
+    }
+    .subscribe-form .btn {
+      padding: 10px 24px;
+      font-size: 13px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: var(--dark-bg);
+      color: rgba(255,255,255,0.7);
+      padding: 70px 0 30px;
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .socials a {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 12px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ================= ADAPTIVE (MOBILE) ================= */
+    @media (max-width: 992px) {
+      .features-grid,
+      .travelers-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-grid,
+      .ticket-grid,
+      .feedback-box {
+        grid-template-columns: 1fr;
+      }
+      .ticket-card { margin: 0 auto; }
+      .nav-links { display: none; }
+      .booking-fields {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 28px; }
+      .hero-bg-text { font-size: 48px; }
+      .features-grid,
+      .travelers-grid,
+      .gallery-grid,
+      .booking-fields {
+        grid-template-columns: 1fr;
+      }
+      .booking-tabs {
+        transform: none;
+        flex-wrap: wrap;
+      }
+      .booking-box { padding: 20px; }
+      .features { padding-top: 60px; }
+      .gallery-item { height: 220px; border-radius: 110px; }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .subscribe-form {
+        flex-direction: column;
+        background: transparent;
+        box-shadow: none;
+        gap: 10px;
+      }
+      .subscribe-form input {
+        background: var(--white);
+        padding: 14px 18px;
+        border-radius: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="container">
+      <nav class="navbar">
+        <a href="#" class="logo">
+          <i class="fa-solid fa-plane-up"></i> FT PLANE
+        </a>
+        <div class="nav-links">
+          <a href="#about">О нас</a>
+          <a href="#features">Преимущества</a>
+          <a href="#travelers">Отзывы</a>
+          <a href="#gallery">Галерея</a>
+        </div>
+        <a href="#" class="nav-cta">Полетели</a>
+      </nav>
+
+      <div class="hero-content">
+        <div class="hero-bg-text">АВИАЦИЯ</div>
+        <div class="plane-wrapper">
+          <img src="https://images.unsplash.com/photo-1540339832862-474599807836?auto=format&fit=crop&w=900&q=80" alt="Самолёт" style="border-radius: 20px; height: 260px; object-fit: cover;">
+          <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+        </div>
+        <h1>Путешествуйте по всему миру</h1>
+        <p>Мы помогаем подобрать удобные рейсы по лучшим ценам и сделать каждое путешествие комфортным.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- BOOKING BAR (overlapping) -->
+  <div class="container">
+    <div class="booking-box">
+      <div class="booking-tabs">
+        <button class="active">Эконом</button>
+        <button>Бизнес</button>
+        <button>Первый класс</button>
+      </div>
+
+      <div class="booking-fields">
+        <div class="field">
+          <i class="fa-solid fa-location-dot"></i>
+          <div class="field-info">
+            <span>Откуда</span>
+            <small>Дубай, ОАЭ</small>
+          </div>
+        </div>
+        <div class="field">
+          <i class="fa-solid fa-user-group"></i>
+          <div class="field-info">
+            <span>Пассажиры</span>
+            <small>2 человека</small>
+          </div>
+        </div>
+        <div class="field">
+          <i class="fa-solid fa-calendar-check"></i>
+          <div class="field-info">
+            <span>Туда</span>
+            <small>15 янв. 2026</small>
+          </div>
+        </div>
+        <div class="field">
+          <i class="fa-solid fa-calendar-xmark"></i>
+          <div class="field-info">
+            <span>Обратно</span>
+            <small>22 янв. 2026</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-submit">
+        <button class="btn">Забронировать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features container" id="features">
+    <h2 class="section-title">Наши преимущества</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-book-open"></i></div>
+        <h3>Лучший гид</h3>
+        <p>Подробные рекомендации по городам, отелям и маршрутам для вашего путешествия.</p>
+        <a href="#" class="arrow-btn"><i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-tags"></i></div>
+        <h3>Больше скидок</h3>
+        <p>Специальные предложения и выгодные тарифы на авиабилеты каждый день.</p>
+        <a href="#" class="arrow-btn"><i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
+        <h3>Безопасность</h3>
+        <p>Защищённая оплата и надёжное хранение ваших персональных данных.</p>
+        <a href="#" class="arrow-btn"><i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+        <h3>Поддержка 24/7</h3>
+        <p>Наши специалисты на связи в любое время и помогут решить любой вопрос.</p>
+        <a href="#" class="arrow-btn"><i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / WHY US -->
+  <section class="about container" id="about">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="about-badge">
+          <span><i class="fa-solid fa-location-dot"></i></span> Нью-Йорк
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="subtitle">Полетели</span>
+        <h2>Одна из ведущих онлайн-платформ по бронированию авиабилетов в мире</h2>
+        <ul class="about-list">
+          <li>Удобный поиск и сравнение цен на рейсы по всему миру.</li>
+          <li>Быстрое оформление билетов без лишних формальностей.</li>
+          <li>Прозрачные условия и отсутствие скрытых комиссий.</li>
+          <li>Поддержка на всех этапах путешествия.</li>
+        </ul>
+        <button class="btn">Забронировать</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DARK TICKET SECTION -->
+  <section class="dark-ticket-section">
+    <div class="container">
+      <div class="ticket-grid">
+        <div class="ticket-info">
+          <h2>Популярные<br>авиабилеты</h2>
+          <p>Мы собрали востребованные направления, чтобы вы могли быстро выбрать подходящий рейс и отправиться в путь.</p>
+        </div>
+
+        <div class="ticket-card">
+          <div class="ticket-header">
+            <span>Билет Fly Plane</span>
+            <strong>ОАЭ → Лондон</strong>
+          </div>
+          <div class="ticket-route">
+            <div>DXB <small>Дубай</small></div>
+            <div>LHR <small>Лондон</small></div>
+          </div>
+          <div class="ticket-details">
+            <div><small>Посадка</small>20 нояб. 2025</div>
+            <div><small>Выход</small>A12</div>
+            <div><small>Место</small>04A</div>
+            <div><small>Класс</small>Эконом</div>
+          </div>
+          <div class="barcode"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST TRAVELERS -->
+  <section class="travelers container" id="travelers">
+    <h2 class="section-title">Лучшие путешественники месяца</h2>
+    <div class="travelers-grid">
+      <div class="traveler-card">
+        <div class="traveler-img">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=500&q=80" alt="Раджу Мулиа">
+        </div>
+        <h4>Раджу Мулиа</h4>
+      </div>
+      <div class="traveler-card">
+        <div class="traveler-img">
+          <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=500&q=80" alt="Зейр Ветров">
+        </div>
+        <h4>Зейр Ветров</h4>
+      </div>
+      <div class="traveler-card">
+        <div class="traveler-img">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=500&q=80" alt="Маркус Диас">
+        </div>
+        <h4>Маркус Диас</h4>
+      </div>
+      <div class="traveler-card">
+        <div class="traveler-img">
+          <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=500&q=80" alt="Дэвис Шляйфер">
+        </div>
+        <h4>Дэвис Шляйфер</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER FEEDBACK -->
+  <section class="feedback">
+    <div class="container">
+      <span class="subtitle" style="text-align:center; display:block; color:var(--primary); font-weight:700; font-size:13px;">Что говорят клиенты</span>
+      <h2 class="section-title" style="margin-bottom: 50px;">Отзывы наших клиентов</h2>
+
+      <div class="feedback-box">
+        <div class="map-mock">
+          <div class="map-pin pin-1"><i class="fa-solid fa-user"></i></div>
+          <div class="map-pin pin-2"><i class="fa-solid fa-user"></i></div>
+          <div class="map-pin pin-3"><i class="fa-solid fa-user"></i></div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-user">
+            <img src="https://i.pravatar.cc/100?img=12" alt="Аватар">
+            <h5>Рейна Ветров</h5>
+          </div>
+          <p>«Очень удобный сервис! Нашла выгодный билет за пару минут, а поддержка помогла с выбором места. Обязательно воспользуюсь снова».</p>
+          <div class="slider-controls">
+            <button><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="active"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAKE MEMORIES WITH US -->
+  <section class="memories container" id="gallery">
+    <h2 class="section-title">Создавайте воспоминания с нами</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" alt="Город 1">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=600&q=80" alt="Город 2">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80" alt="Город 3">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=600&q=80" alt="Город 4">
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="container">
+      <h2>Подпишитесь на рассылку<br>и узнавайте последние новости</h2>
+      <form class="subscribe-form" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="Введите ваш email" required>
+        <button type="submit" class="btn">Подписаться</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#" class="logo" style="color:#fff; margin-bottom:14px;">
+            <i class="fa-solid fa-plane-up"></i> FT PLANE
+          </a>
+          <p>Помогаем путешествовать по миру с комфортом и по выгодным ценам.</p>
+          <div class="socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Адрес</h4>
+          <ul>
+            <li>ул. Примерная, 1234</li>
+            <li>Нью-Йорк, NY</li>
+            <li>США</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>О компании</h4>
+          <ul>
+            <li><a href="#">Связаться с нами</a></li>
+            <li><a href="#">Наша команда</a></li>
+            <li><a href="#">Карьера</a></li>
+            <li><a href="#">Интеграции</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Поддержка</h4>
+          <ul>
+            <li><a href="#">Частые вопросы</a></li>
+            <li><a href="#">Центр поддержки</a></li>
+            <li><a href="#">Доступность</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2025 FT Plane. Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
